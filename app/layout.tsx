@@ -1,33 +1,38 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Geist, Geist_Mono, Playfair_Display } from "next/font/google";
 import "./globals.css";
 
-const inter = Inter({
+const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
+});
+
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
+
+const playfair = Playfair_Display({
+  variable: "--font-playfair",
+  subsets: ["latin"],
+  style: ["italic"],
+  weight: ["400", "600"],
 });
 
 export const metadata: Metadata = {
   title: "Ty Lewis — Speaker, Consultant, Mentor",
   description:
     "Ty Lewis helps leaders, organizations, and emerging talent cut through the noise—with strategy rooted in lived experience.",
-  openGraph: {
-    title: "Ty Lewis — Speaker, Consultant, Mentor",
-    description:
-      "Real talk. Real results. Ty Lewis is a sought-after speaker, business consultant, and mentor.",
-    url: "https://tylewie.com",
-    siteName: "Ty Lewis",
-    locale: "en_US",
-    type: "website",
-  },
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} h-full antialiased`}>
+    <html
+      lang="en"
+      className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} h-full antialiased`}
+    >
       <body className="min-h-full">{children}</body>
     </html>
   );
